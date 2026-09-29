@@ -40,11 +40,13 @@ function About() {
                     transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
                     className="flex justify-center">
-                    <img
-                        src={getAssetUrl("profile.png")}
-                        alt="job"
-                        className="w-64 h-64 md:w-72 md:h-72 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-2xl shadow-blue-500/20"
-                    />
+                    <div className="w-64 h-64 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 shadow-2xl shadow-blue-500/20 overflow-hidden flex items-center justify-center">
+                      <img
+                          src={getAssetUrl("profile.png")}
+                          alt="job"
+                          className="w-full h-full object-cover"
+                      />
+                    </div>
                   
         </motion.div>
         </motion.div>
