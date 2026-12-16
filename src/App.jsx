@@ -13,8 +13,8 @@ function App() {
       <Navbar name="Job Oboth"/>
       <Hero 
       title="Hi, I'm Job👋"
-        subtitle="Full-Stack Developer (Backend-Focused)"
-       subtitle2="I build modern web applications, REST APIs, and database-driven systems with a focus on reliable backend solutions." />
+        subtitle="Full-Stack JavaScript Developer"
+       subtitle2="I build modern web applications, REST APIs, and database-driven systems." />
 
       <About />
       <Skills />
