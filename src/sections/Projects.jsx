@@ -72,24 +72,30 @@ function Projects() {
 const cardVariants = {
   hidden: {
     opacity: 0,
-    y: 50,
+    y: 60,
+    scale: 0.9
   },
 
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut"
+    }
   }
 };
 
     return (
         <section id="projects" className="py-5 px-6 p-8 text-white pt-20 flex items-center">
-            <div className="max-w-5xl mx-auto">
+            <div className="max-w-6xl mx-auto w-full">
                 <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">My Projects</h2>
                 <motion.div variants={containerVariants}
                     initial="hidden"
           whileInView="visible"
           viewport = {{once: true}}
-                    className="grid md:grid-cols-2 md:grid-cols-4 gap-8 ">
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
                     {projects.map((project, index) => (
                         <motion.div key={index}
                             variants={cardVariants}
@@ -103,11 +109,14 @@ const cardVariants = {
                             
                             className=" bg-gray-800 rounded-xl overflow-hidden transition flex flex-col">
                             {project.image ? (
-                                <img
-                                    src={getAssetUrl(project.image)}
-                                    alt={project.title}
-                                    className='w-full h-40 object-cover rounded-xl'
-                                />
+                                <div className="w-full h-40 overflow-hidden">
+                                <motion.img
+  src={getAssetUrl(project.image)}
+  alt={project.title}
+  whileHover={{ scale: 1.12 }}
+  transition={{ duration: 0.5, ease: "easeOut" }}
+  className="w-full h-40 object-cover"
+ /> </div>
                             ) : (
                                 <div className='w-full h-40 flex items-center justify-center bg-gray-700 text-gray-400 rounded-xl'>
                                     No image available
@@ -120,21 +129,34 @@ const cardVariants = {
                                 <p className="text-gray-400 mb-4">{project.description}</p>
 
                                 <div className="flex gap-2 mt-4">
-                                    <motion.a
-                                        href={project.live}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className=" bg-blue-500 px-4 py-2 rounded hover:bg-blue-600">Live</motion.a>
-                                    <motion.a
-                                        href={project.code}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className=" border px-4 py-2 rounded hover:bg-white hover:text-black">Code</motion.a>
-                                </div>
+
+  {project.live && (
+    <motion.a
+      href={project.live}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.05, y: -3 }}
+      whileTap={{ scale: 0.95 }}
+      className="bg-blue-500 px-4 py-2 rounded hover:bg-blue-600"
+    >
+      Live Demo ↗
+    </motion.a>
+  )}
+
+  {project.code && (
+    <motion.a
+      href={project.code}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.05, y: -3 }}
+      whileTap={{ scale: 0.95 }}
+      className="border px-4 py-2 rounded hover:bg-white hover:text-black"
+    >
+      Source Code ↗
+    </motion.a>
+  )}
+
+</div>
                             </div>
                         </motion.div>
                     ))}

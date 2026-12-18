@@ -82,9 +82,18 @@ return (
 <section id="skills" className="py-5 px-6 text-white pt-20 flex items-center">
 <div className="max-w-5xl mx-auto px-6 w-full">
 
-<h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">
-My Skills
-</h2>
+<motion.h2
+  initial={{ opacity: 0, y: -30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{
+    duration: 0.8,
+    ease: "easeOut"
+  }}
+  className="text-3xl md:text-4xl text-red-600 font-bold mb-10 text-center"
+>
+  My Skills
+</motion.h2>
 
 <motion.div
   variants={containerVariants}
@@ -113,12 +122,20 @@ My Skills
 
 <div className="flex flex-wrap gap-3">
 {category.skills.map((skill, skillIndex) => (
-<span
-key={skillIndex}
-className="bg-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-600 transition"
+<motion.span
+  key={skillIndex}
+  whileHover={{
+    scale: 1.12,
+    y: -3,
+    backgroundColor: "#2563eb",
+    color: "#ffffff"
+  }}
+  whileTap={{ scale: 0.95 }}
+  transition={{ duration: 0.2 }}
+  className="bg-gray-700 px-4 py-2 rounded-full text-sm font-medium cursor-default"
 >
-{skill}
-</span>
+  {skill}
+</motion.span>
 ))}
 </div>
 
